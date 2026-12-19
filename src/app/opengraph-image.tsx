@@ -2,7 +2,7 @@ import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
 
-export const alt = `${site.legalName} — ${site.tagline}`;
+export const alt = `${site.legalName}: ${site.tagline}`;
 export const size = ogSize;
 export const contentType = ogContentType;
 

@@ -52,7 +52,7 @@ export function LogoMark({ className, variant = "full", title, pith = brandColor
 /** Header logo: mark + name, linking home. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" aria-label={`${site.legalName} — home`} className={cn("group inline-flex items-center gap-2.5", className)}>
+    <Link href="/" aria-label={`${site.legalName}, home`} className={cn("group inline-flex items-center gap-2.5", className)}>
       <LogoMark className="size-9 shrink-0 text-forest transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-rotate-6" />
       <span className="flex flex-col leading-none">
         <span className="font-serif text-[1.65rem] tracking-[-0.01em]">{site.name}</span>

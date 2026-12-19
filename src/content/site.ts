@@ -8,7 +8,7 @@ export const site = {
   url: "https://brikkhyaa.com",
   tagline: "Growing futures, building intelligence",
   description:
-    "Brikkhyaa Technologies designs and delivers AI, custom software, IT infrastructure, networking, procurement and workspace solutions for growing organisations — from Guwahati to everywhere.",
+    "Brikkhyaa Technologies designs and delivers AI, custom software, IT infrastructure, networking, procurement and workspace solutions for growing organisations, from Guwahati to everywhere.",
   keywords: [
     "Brikkhyaa",
     "IT company Guwahati",
@@ -23,7 +23,7 @@ export const site = {
     "Assam",
   ],
   /** Meaning of the name, used in the About story and the logo note. */
-  nameMeaning: "“Brikkhyaa” comes from brikkho — tree.",
+  nameMeaning: "“Brikkhyaa” is inspired by brikkho, the Assamese word for tree.",
   foundingYear: 2024,
 
   email: "brikkhyaa@gmail.com",

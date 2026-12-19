@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { DiscoveryToasts } from "@/components/discovery/DiscoveryToasts";
 import { Header } from "@/components/layout/Header";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { SiteBar } from "@/components/layout/SiteBar";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: home.metaTitle,
-    template: `%s — ${site.legalName}`,
+    template: `%s | ${site.legalName}`,
   },
   description: site.description,
   applicationName: site.legalName,
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <SiteBar />
           <MobileTabBar />
+          <DiscoveryToasts />
           <CursorHighlight />
         </MotionProvider>
       </body>

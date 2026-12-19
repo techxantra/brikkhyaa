@@ -57,7 +57,7 @@ export const enquiryTypes = [
   {
     id: "hardware",
     label: "Hardware procurement",
-    description: "Laptops, servers, networking gear, peripherals — in bulk or one-off.",
+    description: "Laptops, servers, networking gear, peripherals, in bulk or one-off.",
     fields: [
       { name: "organisation", label: "Organisation", type: "text", span: 1, maxLength: 120 },
       { name: "gstin", label: "GSTIN (optional)", type: "text", span: 1, maxLength: 20 },
@@ -120,7 +120,7 @@ export const contactPage = {
   aboutYouLegend: "About you",
   submit: "Send enquiry",
   sending: "Sending…",
-  successTitle: "Thank you — it’s with us.",
+  successTitle: "Thank you, it’s with us.",
   successBody: "We’ve received your enquiry and will reply within one working day. A copy of the details is below for your records.",
   sendAnother: "Send another enquiry",
   errorGeneric: "Something went wrong sending your enquiry. Please try again, or email us directly.",

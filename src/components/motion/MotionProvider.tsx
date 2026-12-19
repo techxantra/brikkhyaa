@@ -35,7 +35,7 @@ function writePaused(paused: boolean) {
   try {
     localStorage.setItem(MOTION_STORAGE_KEY, paused ? "paused" : "on");
   } catch {
-    /* private mode — preference lasts for this page only */
+    /* private mode: preference lasts for this page only */
   }
   listeners.forEach((l) => l());
 }

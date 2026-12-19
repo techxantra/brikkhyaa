@@ -81,9 +81,7 @@ export async function renderOgImage({ eyebrow, title, accent }: { eyebrow: strin
 
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, opacity: 0.65 }}>
             <span>{site.url.replace(/^https?:\/\//, "")}</span>
-            <span>
-              {site.address.locality}, {site.address.region}
-            </span>
+            <span>{site.tagline}</span>
           </div>
         </div>
       </div>

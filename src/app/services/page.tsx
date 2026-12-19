@@ -1,5 +1,4 @@
-import { Screen } from "@/components/layout/Screen";
-import { ServicesExplorer } from "@/components/sections/ServicesExplorer";
+import { CanopyExplorer } from "@/components/services/CanopyExplorer";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ScreenTitle } from "@/components/ui/ScreenTitle";
 import { services, servicesPage } from "@/content/services";
@@ -14,22 +13,24 @@ export const metadata = pageMetadata({
 
 export default function ServicesPage() {
   return (
-    <Screen label={servicesPage.metaTitle}>
+    <section aria-label={servicesPage.metaTitle} className="relative isolate overflow-hidden">
       <JsonLd data={serviceListLd(services)} />
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-        <ScreenTitle
-          eyebrow={servicesPage.eyebrow}
-          title={servicesPage.title}
-          accent={servicesPage.titleAccent}
-          trail={[{ name: "Services", path: "/services" }]}
-          size="md"
-          className="lg:col-span-7"
-        />
-        <p className="max-w-md text-muted lg:col-span-5 lg:justify-self-end">{servicesPage.intro}</p>
+      <div className="shell relative flex min-h-[100dvh] flex-col pt-24 pb-10 md:pt-28 lg:h-[100dvh] lg:min-h-[44rem] lg:pb-16 short:pt-24">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
+          <ScreenTitle
+            eyebrow={servicesPage.eyebrow}
+            title={servicesPage.title}
+            accent={servicesPage.titleAccent}
+            trail={[{ name: "Services", path: "/services" }]}
+            size="md"
+            className="lg:col-span-7"
+          />
+          <p className="max-w-md text-muted lg:col-span-5 lg:justify-self-end short:text-sm">{servicesPage.intro}</p>
+        </div>
+        <div className="mt-6 flex flex-1 flex-col short:mt-4">
+          <CanopyExplorer />
+        </div>
       </div>
-      <div className="mt-8 flex flex-1 flex-col">
-        <ServicesExplorer />
-      </div>
-    </Screen>
+    </section>
   );
 }

@@ -1,5 +1,5 @@
 /**
- * Privacy and terms pages. Plain-language starting points —
+ * Privacy and terms pages. Plain-language starting points:
  * have them reviewed before relying on them.
  */
 export const lastUpdated = "17 December 2026";
@@ -11,7 +11,7 @@ export const privacy = {
   sections: [
     {
       heading: "What we collect",
-      body: "When you send an enquiry we receive the details you type into the form — your name, email, optional phone number and company, and your message. We do not use advertising trackers.",
+      body: "When you send an enquiry we receive the details you type into the form: your name, email, optional phone number and company, and your message. We do not use advertising trackers.",
     },
     {
       heading: "How we use it",

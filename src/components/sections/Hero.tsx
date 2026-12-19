@@ -1,17 +1,12 @@
-import { GrowthRings } from "@/components/brand/GrowthRings";
+import { HeroStage } from "@/components/home/HeroStage";
 import { FadeIn, Reveal } from "@/components/motion/Reveal";
-import { ButtonLink } from "@/components/ui/Button";
 import { home } from "@/content/home";
 
 /** The whole home page: one screen. */
 export function Hero() {
   const { hero, stats } = home;
   return (
-    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden">
-      <GrowthRings className="pointer-events-none absolute top-[2%] right-[-60%] w-[160%] text-forest sm:right-[-32%] sm:w-[110%] lg:top-[-8%] lg:right-[-10%] lg:w-[min(68%,62rem)]" />
-      {/* Soft fade so the headline always reads over the rings */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,rgb(255_255_255/0.88)_40%,transparent_78%)]" />
-
+    <HeroStage>
       <div className="shell relative flex flex-1 flex-col justify-center pt-28 pb-10 md:pb-24">
         <FadeIn>
           <p className="eyebrow mb-7 flex items-center gap-3 text-forest">
@@ -27,29 +22,35 @@ export function Hero() {
           {hero.lines.join(" ")} <span className="accent">{hero.accent}</span>
         </Reveal>
 
-        <div className="mt-8 grid gap-8 md:mt-10 short:mt-6 lg:grid-cols-12 lg:items-end">
-          <FadeIn delay={0.45} className="lg:col-span-5">
+        <div className="mt-8 md:mt-10 short:mt-6">
+          <FadeIn delay={0.45}>
             <p className="max-w-md text-base leading-relaxed text-muted md:text-lg">{hero.intro}</p>
-          </FadeIn>
-          <FadeIn delay={0.6} className="flex flex-wrap gap-3 lg:col-span-7 lg:justify-end">
-            <ButtonLink href={hero.primaryCta.href} variant="accent">
-              {hero.primaryCta.label}
-            </ButtonLink>
-            <ButtonLink href={hero.secondaryCta.href} variant="outline">
-              {hero.secondaryCta.label}
-            </ButtonLink>
+            <Industries className="mt-4 max-w-md sm:hidden" />
           </FadeIn>
         </div>
 
-        <FadeIn as="dl" delay={0.8} stagger={0.08} className="mt-10 hidden gap-10 border-t border-line pt-5 sm:flex md:mt-12 short:hidden">
-          {stats.map((s) => (
-            <div key={s.label} className="flex items-baseline gap-2.5">
-              <dt className="order-2 text-sm text-muted">{s.label}</dt>
-              <dd className="order-1 font-serif text-3xl text-forest">{s.value}</dd>
-            </div>
-          ))}
+        <FadeIn delay={0.8} className="mt-10 hidden flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-line pt-5 sm:flex md:mt-12 short:hidden">
+          <dl className="flex gap-10">
+            {stats.map((s) => (
+              <div key={s.label} className="flex items-baseline gap-2.5">
+                <dt className="order-2 text-sm text-muted">{s.label}</dt>
+                <dd className="order-1 font-serif text-3xl text-forest">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <Industries className="max-w-md lg:text-right" />
         </FadeIn>
       </div>
-    </section>
+    </HeroStage>
+  );
+}
+
+function Industries({ className }: { className?: string }) {
+  const { hero } = home;
+  return (
+    <p className={`text-sm leading-relaxed text-muted ${className ?? ""}`}>
+      <span className="eyebrow mr-2 !text-[0.66rem] text-forest">{hero.industriesLabel}</span>
+      {hero.industries.join(" · ")}
+    </p>
   );
 }

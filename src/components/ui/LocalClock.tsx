@@ -38,8 +38,8 @@ function subscribe(cb: () => void) {
   };
 }
 
-/** Live local time at the studio, e.g. "Guwahati 14:05:09 IST". */
-export function LocalClock({ className, showCity = true }: { className?: string; showCity?: boolean }) {
+/** Live local time at the studio, e.g. "14:05:09 IST". */
+export function LocalClock({ className, showCity = false }: { className?: string; showCity?: boolean }) {
   const time = useSyncExternalStore(
     subscribe,
     () => current || formatter.format(new Date()),

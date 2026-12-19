@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { DiscoveryChip } from "@/components/discovery/DiscoveryJournal";
 import { MotionToggle } from "@/components/motion/MotionToggle";
 import { ButtonLink } from "@/components/ui/Button";
 import { headerCta, mainNav } from "@/content/navigation";
@@ -42,7 +43,9 @@ export function Header() {
       <div
         className={cn(
           "transition-[background-color,box-shadow,backdrop-filter] duration-500",
-          scrolled ? "bg-paper/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : "bg-transparent",
+          scrolled
+            ? "bg-paper/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl"
+            : "bg-transparent",
         )}
       >
         <div className="shell flex h-20 items-center justify-between gap-6">
@@ -80,8 +83,9 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-5">
-            <div className="hidden items-center gap-5 md:flex">
+          <div className="flex items-center gap-3 lg:gap-5">
+            <DiscoveryChip />
+            <div className="hidden items-center gap-5 lg:flex">
               <MotionToggle compact className="text-muted" />
               <ButtonLink href={headerCta.href} className="py-2.5 pr-2.5">
                 {headerCta.label}
@@ -89,7 +93,7 @@ export function Header() {
             </div>
             <Link
               href={headerCta.href}
-              className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper md:hidden"
+              className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper lg:hidden"
             >
               Contact
             </Link>

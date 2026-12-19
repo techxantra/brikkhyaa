@@ -72,7 +72,7 @@ export function serviceLd(service: Service) {
     areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: `${service.title} — what’s included`,
+      name: `${service.title}: what’s included`,
       itemListElement: service.deliverables.map((d) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: d },

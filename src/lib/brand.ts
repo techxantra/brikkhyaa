@@ -6,17 +6,17 @@
  * All coordinates live in a 64 × 64 box. Generated once; edit with care.
  */
 export const brandColors = {
-  /** Deep forest — text and dark panels. */
+  /** Deep forest: text and dark panels. */
   ink: "#0B1F17",
   /** White page. */
   paper: "#FFFFFF",
-  /** Leaf green — the mark itself (text-safe on white). */
+  /** Leaf green: the mark itself (text-safe on white). */
   forest: "#1C8442",
-  /** Bright tree green — illustration leaves and highlights. */
+  /** Bright tree green: illustration leaves and highlights. */
   leaf: "#2BB24C",
-  /** Teal — the glowing core of the mark on light backgrounds. */
+  /** Teal: the glowing core of the mark on light backgrounds. */
   accent: "#14B8A6",
-  /** Bright teal — the core on dark or green backgrounds. */
+  /** Bright teal: the core on dark or green backgrounds. */
   glow: "#7FF0E0",
 } as const;
 

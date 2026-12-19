@@ -1,24 +1,34 @@
-/** About page wording. The roots on this page are our process. */
+/**
+ * About page wording. The underground half of the page is our process:
+ * the four roots live in src/content/ecosystem.ts (`stages`).
+ */
 export const about = {
   metaTitle: "About",
   metaDescription:
-    "Brikkhyaa means tree. Learn how our Guwahati-based team blends AI, software, infrastructure and human-centred design — and the four roots of how we work.",
+    "Brikkhyaa means tree. Learn how our Guwahati-based team blends AI, software, infrastructure and human-centred design, and the four roots of how we work: understand, design, engineer, evolve.",
   eyebrow: "About",
   title: "Rooted in innovation,",
   titleAccent: "grown with care.",
   story:
-    "“Brikkhyaa” comes from brikkho — tree. We blend cutting-edge intelligence with human-centred design to grow futures through connected digital and physical systems: strong, adaptable and built to last.",
+    "“Brikkhyaa” is inspired by brikkho, the Assamese word for tree. We blend cutting-edge intelligence with human-centred design to grow futures through connected digital and physical systems: strong, adaptable and built to last.",
 
   image: { src: "/images/about-portrait.jpg", alt: "A planning session around a table covered with charts and sticky notes" },
-  imageBadge: { top: "Rooted", bottom: "in Guwahati, Assam" },
+  imageBadge: { top: "Rooted", bottom: "Serving clients across India" },
 
-  process: {
-    eyebrow: "The roots · how we work",
-    steps: [
-      { name: "Root discovery", body: "Your business, culture and goals first — real needs, not just specs." },
-      { name: "Branch design", body: "Connected, flexible systems designed to grow with you." },
-      { name: "Growth implementation", body: "Delivered with agility and transparency; progress you can see." },
-      { name: "Canopy support", body: "We monitor, improve and evolve everything after launch." },
-    ],
+  values: [
+    { name: "People first", body: "Your business, culture and goals before any specification." },
+    { name: "Built to last", body: "Strong, adaptable systems that grow without a rebuild." },
+    { name: "Progress you can see", body: "Agile, transparent delivery at every step." },
+    { name: "One partner", body: "One plan instead of a dozen vendors." },
+  ],
+  expertiseLabel: "Expertise",
+
+  roots: {
+    eyebrow: "Underground · how we work",
+    intro: "Four roots feed everything we grow. Select a root to follow it.",
+    stepLabel: (n: number) => `Root ${String(n).padStart(2, "0")}`,
+    prev: "Previous root",
+    next: "Next root",
+    keyboardHint: "Use the arrow keys to move between roots.",
   },
 };

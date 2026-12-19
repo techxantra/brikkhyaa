@@ -1,4 +1,4 @@
-# Brikkhyaa Technologies — website
+# Brikkhyaa Technologies website
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Motion
 
@@ -7,12 +7,19 @@ bar along the bottom. Phones get a bottom tab bar and the content flows.
 
 | Page | What it shows |
 | --- | --- |
-| `/` | The hero: headline, intro, actions, growth-ring illustration |
-| `/services` | The tree canopy — one leaf per service; hover for details, click to open |
-| `/services/[slug]` | One service: intro, outcomes, what's included, previous/next |
-| `/about` | Story + photo, and the roots — the four steps of how we work |
+| `/` | The hero: headline, intro, industries, and the growth rings with an optional 30-second game ("Grow the ecosystem") |
+| `/services` | The tree: six branches (capabilities), one leaf per service; filter by branch, or switch to a plain list |
+| `/services/[slug]` | One service as a briefing: overview, capabilities, outcomes, deliverables, previous/next |
+| `/about` | Story, values, expertise, and the roots below ground: Understand, Design, Engineer, Evolve |
 | `/contact` | Direct contact details + the enquiry form |
 | `/privacy`, `/terms` | Legal notes |
+
+`/build` permanently redirects to `/services` (see `next.config.ts`).
+
+A light, optional discovery layer runs across the site: services, branches and
+roots a visitor opens are remembered in their browser (localStorage), a few hidden
+facts can be found, and the "Discovery" chip in the header shows progress and marks.
+Nothing is sent to a server. Visitors can switch it off or reset it from that chip.
 
 ## Run it
 
@@ -27,8 +34,11 @@ npm run build && npm start   # production
 
 All wording and company details live in [`src/content/`](src/content/):
 
-- `site.ts` — name, address, email, **phone / WhatsApp**, hours, social links, timezone
+- `site.ts`: name, address, email, **phone / WhatsApp**, hours, social links, timezone
 - `home.ts`, `about.ts`, `services.ts`, `contact.ts`, `legal.ts`, `navigation.ts`
+- `ecosystem.ts`: the six capabilities (branches), the four working stages (roots),
+  the hidden facts and the discovery marks. Each service's branch is its
+  `capability` field in `services.ts`.
 
 > **Phone number:** `site.ts` holds a placeholder (`+91 00000 00000`). Replace it.
 > It is scrambled on the server and only decoded after a visitor clicks “Show number”.
@@ -44,18 +54,18 @@ All wording and company details live in [`src/content/`](src/content/):
   `SLACK_WEBHOOK_URL` posts to a Slack channel.
 - Spam protection: hidden honeypot field, a signed timing token (forms sent in
   under 3 s are rejected; set `FORM_SECRET`), and 5 enquiries per visitor per
-  10 minutes. The limiter is in memory — swap `src/lib/rate-limit.ts` for a
+  10 minutes. The limiter is in memory; swap `src/lib/rate-limit.ts` for a
   shared store (e.g. Upstash Redis) if you run many server instances.
 
 ## Brand
 
 The mark is a lowercase **b** drawn as a tree-trunk cross-section: off-centre
 growth rings, a teal core, and one V-shaped check running from the core to the
-bark at 45° — parallel to the sprout-cut at the top of the stem.
+bark at 45°, parallel to the sprout-cut at the top of the stem.
 
 - Colours: leaf green `#1C8442`, bright tree green `#2BB24C`, teal `#14B8A6`
   / `#0B7A72` (text), deep forest ink `#0B1F17`, on white.
-- Files: [`public/brand/`](public/brand/) — logo, reversed logo, mark, app icon (SVG, text outlined).
+- Files: [`public/brand/`](public/brand/) holds the logo, reversed logo, mark, app icon (SVG, text outlined).
 - Geometry for the site, favicons and share images: `src/lib/brand.ts`.
 
 ## SEO

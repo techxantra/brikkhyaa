@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HiddenSeed } from "@/components/discovery/HiddenSeed";
+import { MarkDiscovered } from "@/components/discovery/MarkDiscovered";
 import { Screen } from "@/components/layout/Screen";
 import { FadeIn } from "@/components/motion/Reveal";
+import { BriefingTree } from "@/components/services/BriefingTree";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ScreenTitle } from "@/components/ui/ScreenTitle";
-import { getService, serviceGroups, services, servicesPage } from "@/content/services";
+import { getCapability, stages } from "@/content/ecosystem";
+import { getService, services, servicesOn, servicesPage } from "@/content/services";
 import { serviceLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,6 +29,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: service.title, description: service.short, path: `/services/${service.slug}` });
 }
 
+function SectionLabel({ n, children }: { n: string; children: React.ReactNode }) {
+  return (
+    <h2 className="eyebrow mb-3 flex items-center gap-2.5 text-muted short:mb-2">
+      <span className="font-mono text-[0.68rem] text-accent">{n}</span>
+      {children}
+    </h2>
+  );
+}
+
+/** One service, presented as a briefing: overview, capabilities, outcomes, deliverables. */
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = getService(slug);
@@ -34,25 +48,33 @@ export default async function ServicePage({ params }: Props) {
   const prev = services[(i - 1 + services.length) % services.length];
   const next = services[(i + 1) % services.length];
   const contactHref = `/contact?type=${service.enquiry}&service=${service.slug}`;
+  const branch = getCapability(service.capability)!;
+  const siblings = servicesOn(service.capability).filter((s) => s.slug !== service.slug);
 
   return (
-    <Screen label={service.title}>
+    <Screen label={service.title} className="md:pb-16">
       <JsonLd data={serviceLd(service)} />
+      <MarkDiscovered kind="service" id={service.slug} />
 
-      <nav aria-label="Breadcrumb" className="eyebrow mb-4 flex items-center gap-2 text-muted">
+      <nav aria-label="Breadcrumb" className="eyebrow mb-4 flex flex-wrap items-center gap-2 text-muted short:mb-3">
         <Link href="/services" className="hover:text-ink">
           {servicesPage.allServices}
         </Link>
         <span aria-hidden>/</span>
+        <Link href={`/services?branch=${branch.id}`} className="hover:text-ink">
+          {branch.label}
+        </Link>
+        <span aria-hidden>/</span>
         <span aria-current="page" className="text-ink">
-          {service.number}
+          {servicesPage.serviceLabel(service.number)}
         </span>
       </nav>
 
-      <div className="grid flex-1 gap-10 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
+      <div className="grid flex-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+        {/* 01 · Overview */}
+        <div className="lg:col-span-5">
           <ScreenTitle
-            eyebrow={serviceGroups[service.group].label}
+            eyebrow={`${servicesPage.serviceLabel(service.number)} · ${branch.label}`}
             title={service.title}
             trail={[
               { name: "Services", path: "/services" },
@@ -60,42 +82,112 @@ export default async function ServicePage({ params }: Props) {
             ]}
             size="md"
           />
-          <FadeIn delay={0.3}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{service.intro}</p>
+          <FadeIn delay={0.25} className="mt-7 short:mt-4">
+            <SectionLabel n="01">{servicesPage.overviewLabel}</SectionLabel>
+            <p className="max-w-xl text-lg leading-relaxed text-muted short:text-base">{service.intro}</p>
           </FadeIn>
-          <FadeIn delay={0.45} className="mt-8">
+          <FadeIn delay={0.4} className="mt-7 flex flex-wrap items-center gap-3 short:mt-5">
             <ButtonLink href={contactHref} variant="accent">
               {servicesPage.detailCta}
             </ButtonLink>
+            <Link href="/services" className="text-sm font-medium text-forest underline-offset-4 hover:underline">
+              {servicesPage.backToServices}
+            </Link>
           </FadeIn>
         </div>
 
-        <FadeIn delay={0.35} className="relative space-y-8 rounded-[1.5rem] border border-line bg-paper-2/70 p-6 backdrop-blur md:p-8 lg:col-span-5 lg:col-start-8">
-          <div>
-            <h2 className="eyebrow mb-4 text-forest">{servicesPage.outcomesLabel}</h2>
-            <ul className="space-y-3">
-              {service.outcomes.map((o) => (
-                <li key={o} className="flex gap-3 text-lg leading-snug">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-leaf" />
-                  {o}
-                </li>
-              ))}
-            </ul>
+        {/* The dossier */}
+        <FadeIn
+          delay={0.3}
+          className="relative overflow-hidden rounded-[1.75rem] border border-line bg-paper-2/60 lg:col-span-7"
+        >
+          <div className="flex items-center justify-between border-b border-line px-6 py-3 font-mono text-[0.68rem] tracking-[0.14em] text-muted uppercase">
+            <span>
+              Service {service.number}/{String(services.length).padStart(2, "0")}
+            </span>
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+              {branch.label} branch
+            </span>
           </div>
-          <div>
-            <h2 className="eyebrow mb-4 text-muted">{servicesPage.deliverablesLabel}</h2>
-            <ul className="flex flex-wrap gap-2">
-              {service.deliverables.map((d) => (
-                <li key={d} className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm">
-                  {d}
-                </li>
-              ))}
-            </ul>
+          <div className="grid gap-x-8 gap-y-6 p-6 md:grid-cols-2 md:p-7 short:gap-y-4 short:p-5">
+            {/* 02 · Capabilities: where the service grows */}
+            <div className="md:col-span-2 md:grid md:grid-cols-[1.25fr_1fr] md:items-center md:gap-6">
+              <BriefingTree slug={service.slug} capability={service.capability} className="max-w-[23rem] short:max-w-[17rem]" />
+              <div className="mt-4 md:mt-0">
+                <SectionLabel n="02">{servicesPage.capabilitiesLabel}</SectionLabel>
+                <p className="font-serif text-2xl leading-tight">{branch.label}</p>
+                <p className="mt-1 text-sm text-muted">{branch.blurb}</p>
+                {siblings.length > 0 && (
+                  <p className="mt-2 text-sm">
+                    <span className="text-muted">{servicesPage.sameBranch}: </span>
+                    {siblings.map((s, k) => (
+                      <span key={s.slug}>
+                        {k > 0 && ", "}
+                        <Link href={`/services/${s.slug}`} className="text-forest underline-offset-4 hover:underline">
+                          {s.title}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* 03 · Outcomes */}
+            <div>
+              <SectionLabel n="03">{servicesPage.outcomesLabel}</SectionLabel>
+              <ul className="space-y-2">
+                {service.outcomes.map((o) => (
+                  <li key={o} className="flex gap-3 leading-snug">
+                    <span aria-hidden className="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_4px_rgb(20_184_166/0.15)]" />
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 04 · Deliverables */}
+            <div>
+              <SectionLabel n="04">{servicesPage.deliverablesLabel}</SectionLabel>
+              <ul className="flex flex-wrap gap-2">
+                {service.deliverables.map((d) => (
+                  <li key={d} className="rounded-full border border-line bg-paper px-3 py-1.5 text-sm">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </FadeIn>
       </div>
 
-      <nav aria-label="More services" className="relative mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
+      {/* How we deliver: the four roots */}
+      <FadeIn delay={0.5} className="mt-8 short:mt-5">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+          <span className="relative flex shrink-0 items-center">
+            <Link href="/about" className="eyebrow text-muted hover:text-ink">
+              {servicesPage.routeLabel}
+            </Link>
+            <span className="relative ml-2 inline-block h-4 w-6">
+              <HiddenSeed id="logo" className="top-2 left-3" placement="top" />
+            </span>
+          </span>
+          <ol className="grid flex-1 grid-cols-2 gap-2 md:grid-cols-4">
+            {stages.map((s, k) => (
+              <li key={s.id} className="flex items-center gap-2.5 text-sm">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full border border-forest/40 font-mono text-[0.62rem] text-forest">
+                  {k + 1}
+                </span>
+                <span className="font-medium">{s.name}</span>
+                {k < stages.length - 1 && <span aria-hidden className="hidden h-px flex-1 bg-gradient-to-r from-forest/40 to-transparent md:block" />}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </FadeIn>
+
+      <nav aria-label="More services" className="relative mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 text-sm short:mt-3 short:pt-3">
         <Link href={`/services/${prev.slug}`} className="group">
           <span className="eyebrow text-muted">← {servicesPage.prev}</span>
           <span className="mt-1 block font-medium transition-colors group-hover:text-forest">{prev.title}</span>

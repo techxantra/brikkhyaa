@@ -22,7 +22,7 @@ function subject(e: Enquiry) {
 function emailText(e: Enquiry, meta: { page?: string; submittedAt: string }) {
   const lines = e.fields.map((f) => `${f.label}:\n${f.value}\n`);
   if (e.service) lines.unshift(`Service page: ${e.service}\n`);
-  return `${subject(e)}\n\n${lines.join("\n")}\n—\nSubmitted ${meta.submittedAt}${meta.page ? ` from ${meta.page}` : ""}`;
+  return `${subject(e)}\n\n${lines.join("\n")}\n--\nSubmitted ${meta.submittedAt}${meta.page ? ` from ${meta.page}` : ""}`;
 }
 
 function emailHtml(e: Enquiry, meta: { page?: string; submittedAt: string }) {

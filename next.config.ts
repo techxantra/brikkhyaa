@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/allservices.html", destination: "/services", permanent: true },
+      // There is no separate solution-builder page.
+      { source: "/build", destination: "/services", permanent: true },
     ];
   },
 };

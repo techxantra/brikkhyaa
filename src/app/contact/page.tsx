@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/contact/ContactForm";
 import { RevealPhone } from "@/components/contact/RevealPhone";
+import { HiddenSeed } from "@/components/discovery/HiddenSeed";
 import { Screen } from "@/components/layout/Screen";
 import { FadeIn } from "@/components/motion/Reveal";
 import { ScreenTitle } from "@/components/ui/ScreenTitle";
@@ -36,7 +37,10 @@ export default async function ContactPage({ searchParams }: Props) {
               <p className="eyebrow mb-3 text-muted-dark short:mb-2">
                 {contactPage.call} · {contactPage.whatsapp}
               </p>
-              <RevealPhone data={phone} />
+              <div className="relative">
+                <RevealPhone data={phone} />
+                <HiddenSeed id="phone" tone="dark" className="top-3 right-2" placement="left" />
+              </div>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1 short:gap-4">
               <div>

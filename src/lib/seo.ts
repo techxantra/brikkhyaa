@@ -8,7 +8,7 @@ export function absoluteUrl(path = "/") {
 }
 
 type PageMetaInput = {
-  /** Short page title; the layout template adds " — Brikkhyaa". */
+  /** Short page title; the layout template adds " | Brikkhyaa". */
   title: string;
   description: string;
   path: string;
@@ -21,7 +21,7 @@ type PageMetaInput = {
  * opengraph-image file next to each page, which Next.js wires up itself.
  */
 export function pageMetadata({ title, description, path, absoluteTitle }: PageMetaInput): Metadata {
-  const shareTitle = absoluteTitle ? title : `${title} — ${site.legalName}`;
+  const shareTitle = absoluteTitle ? title : `${title} | ${site.legalName}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
