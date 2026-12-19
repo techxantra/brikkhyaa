@@ -20,3 +20,12 @@ export const siteBarCopy = {
   motionOn: "Pause motion",
   motionOff: "Play motion",
 };
+
+/** The closing band at the foot of the longer pages. */
+export const ctaBand = {
+  eyebrow: "Start a project",
+  title: "Tell us what you’re building next.",
+  body: "A product, a platform, fifty laptops or a whole new office: one conversation is enough to start. A real person replies within one working day.",
+  primary: { label: "Start a project", href: "/contact" },
+  secondary: "Chat on WhatsApp",
+};

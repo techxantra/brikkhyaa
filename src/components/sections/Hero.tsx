@@ -1,6 +1,8 @@
 import { HeroStage } from "@/components/home/HeroStage";
 import { FadeIn, Reveal } from "@/components/motion/Reveal";
+import Link from "next/link";
 import { home } from "@/content/home";
+import { industries } from "@/content/industries";
 
 /** The whole home page: one screen. */
 export function Hero() {
@@ -50,7 +52,14 @@ function Industries({ className }: { className?: string }) {
   return (
     <p className={`text-sm leading-relaxed text-muted ${className ?? ""}`}>
       <span className="eyebrow mr-2 !text-[0.66rem] text-forest">{hero.industriesLabel}</span>
-      {hero.industries.join(" · ")}
+      {industries.map((ind, i) => (
+        <span key={ind.id}>
+          {i > 0 && <span aria-hidden> · </span>}
+          <Link href={`/industries#${ind.id}`} className="underline-offset-4 transition-colors hover:text-forest hover:underline">
+            {ind.name}
+          </Link>
+        </span>
+      ))}
     </p>
   );
 }

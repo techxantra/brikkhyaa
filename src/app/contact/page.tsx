@@ -29,10 +29,10 @@ export default async function ContactPage({ searchParams }: Props) {
   return (
     <Screen label={contactPage.metaTitle}>
       <div className="grid flex-1 gap-10 lg:grid-cols-12">
-        <div className="flex flex-col lg:col-span-4">
+        <div className="flex flex-col lg:sticky lg:top-28 lg:col-span-4 lg:self-start short:lg:top-24">
           <ScreenTitle eyebrow={contactPage.eyebrow} title={contactPage.title} accent={contactPage.titleAccent} intro={contactPage.intro} trail={[{ name: "Contact", path: "/contact" }]} size="md" />
 
-          <FadeIn delay={0.4} className="dark-section mt-8 space-y-6 rounded-[1.5rem] bg-ink p-6 text-paper lg:mt-auto short:space-y-4 short:p-5 short:lg:mt-6">
+          <FadeIn delay={0.4} className="dark-section mt-8 space-y-6 rounded-[1.5rem] bg-ink p-6 text-paper lg:mt-8 short:space-y-4 short:p-5 short:lg:mt-6">
             <div>
               <p className="eyebrow mb-3 text-muted-dark short:mb-2">
                 {contactPage.call} · {contactPage.whatsapp}
@@ -71,7 +71,7 @@ export default async function ContactPage({ searchParams }: Props) {
         </div>
 
         <FadeIn delay={0.2} className="lg:col-span-8">
-          <div className="relative rounded-[1.5rem] border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(11_31_23/0.25)] md:p-8 lg:max-h-[calc(100dvh-12.5rem)] lg:overflow-y-auto lg:overscroll-contain">
+          <div className="relative rounded-[1.5rem] border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(11_31_23/0.25)] md:p-8">
             {serviceInfo && (
               <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-paper-2 px-4 py-2 text-sm">
                 <span aria-hidden className="size-1.5 rounded-full bg-leaf" />

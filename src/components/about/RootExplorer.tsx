@@ -63,7 +63,7 @@ export function RootExplorer() {
               </p>
               <h3 className="mt-2 font-serif text-4xl leading-none short:text-3xl">{stage.name}</h3>
               <p className="mt-3 text-ink/85">{stage.body}</p>
-              <p className="mt-2 hidden text-sm leading-relaxed text-muted max-lg:block [@media(min-height:62rem)]:block">{stage.detail}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{stage.detail}</p>
             </motion.div>
           </AnimatePresence>
           <div className="mt-5 flex items-center justify-between gap-3 short:mt-3">
@@ -107,7 +107,7 @@ export function RootExplorer() {
           role="tablist"
           aria-label={t.eyebrow}
           onKeyDown={onKey}
-          className="relative mx-auto w-full lg:w-[min(100%,calc((100dvh-34rem)*3.03))] short:lg:w-[min(100%,calc((100dvh-29rem)*3.03))]"
+          className="relative mx-auto w-full"
           style={{ aspectRatio: `${crop.w} / ${crop.h}` }}
         >
           <EcoTree crop={crop} tone="light" canopy={false} trunkStub rootsVisible activeRoot={active} life={false} className="absolute inset-0 size-full" style={{ overflow: "hidden" }} />

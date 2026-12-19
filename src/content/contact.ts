@@ -23,13 +23,13 @@ export const enquiryTypes = [
   {
     id: "project",
     label: "A project",
-    description: "Software, website, AI or data work with a clear goal.",
+    description: "Software, apps, AI, websites, marketing or WhatsApp.",
     fields: [
       {
         name: "services",
         label: "What do you need?",
         type: "chips",
-        options: ["Website", "Web / mobile app", "AI & automation", "Data & dashboards", "IoT", "Training platform", "Not sure yet"],
+        options: ["Website", "Web / mobile app", "Custom software / ERP", "AI & automation", "Data & dashboards", "WhatsApp Business", "Digital marketing", "Branding & design", "IoT", "Training platform", "Not sure yet"],
         span: 2,
       },
       { name: "budget", label: "Budget range", type: "select", options: ["Under ₹2 lakh", "₹2–5 lakh", "₹5–15 lakh", "₹15 lakh +", "Not decided"], span: 1 },
@@ -39,7 +39,7 @@ export const enquiryTypes = [
   {
     id: "enterprise",
     label: "Enterprise IT",
-    description: "Networks, security, cloud, identity or ongoing IT support.",
+    description: "Networks, CCTV, security, cloud or ongoing IT support.",
     fields: [
       { name: "organisation", label: "Organisation", type: "text", required: true, span: 1, maxLength: 120 },
       { name: "teamSize", label: "Team size", type: "select", options: ["1–20", "21–100", "101–500", "500 +"], span: 1 },
@@ -47,7 +47,7 @@ export const enquiryTypes = [
         name: "areas",
         label: "Areas of interest",
         type: "chips",
-        options: ["Networking", "Cybersecurity", "Cloud & DevOps", "Identity & access", "Hybrid work", "Managed support", "IT audit"],
+        options: ["Networking", "Wi-Fi", "Cybersecurity", "CCTV & access control", "Cloud & DevOps", "Identity & access", "Hybrid work", "Managed support / AMC", "IT audit"],
         span: 2,
       },
       { name: "sites", label: "Number of locations", type: "number", placeholder: "1", span: 1 },
@@ -57,7 +57,7 @@ export const enquiryTypes = [
   {
     id: "hardware",
     label: "Hardware procurement",
-    description: "Laptops, servers, networking gear, peripherals, in bulk or one-off.",
+    description: "Laptops, servers, printers, networking gear, in bulk or one-off.",
     fields: [
       { name: "organisation", label: "Organisation", type: "text", span: 1, maxLength: 120 },
       { name: "gstin", label: "GSTIN (optional)", type: "text", span: 1, maxLength: 20 },
@@ -78,12 +78,12 @@ export const enquiryTypes = [
   {
     id: "workspace",
     label: "Office & workspace",
-    description: "Furniture, fit-out, meeting rooms and AV.",
+    description: "New office, fit-out, meeting rooms, classrooms and supplies.",
     fields: [
       { name: "city", label: "City", type: "text", required: true, span: 1, maxLength: 80 },
       { name: "area", label: "Area (sq ft)", type: "number", span: 1 },
       { name: "seats", label: "Workstations", type: "number", span: 1 },
-      { name: "stage", label: "Stage", type: "select", options: ["Empty space", "Renovating", "Upgrading furniture", "Meeting rooms only"], span: 1 },
+      { name: "stage", label: "Stage", type: "select", options: ["Empty space", "Renovating", "Upgrading furniture", "Meeting rooms only", "Classrooms or labs", "Equipment & supplies"], span: 1 },
     ],
   },
   {
@@ -112,9 +112,9 @@ export const contactPage = {
   title: "Tell us what",
   titleAccent: "you’re growing.",
   intro: "Pick the kind of enquiry and we’ll ask only what matters. A real person replies within one working day.",
-  metaTitle: "Contact",
+  metaTitle: "Contact us for a quote",
   metaDescription:
-    "Start a project, ask about enterprise IT, request a hardware quote or plan an office fit-out with Brikkhyaa Technologies in Guwahati, Assam.",
+    "Get a quote for software, apps, AI, websites, digital marketing, WhatsApp Business, IT hardware, networks, CCTV or a new office. Call, WhatsApp or send an enquiry.",
   typeLegend: "What’s this about?",
   detailsLegend: "The details",
   aboutYouLegend: "About you",

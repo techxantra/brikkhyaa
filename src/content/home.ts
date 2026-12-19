@@ -1,8 +1,9 @@
+import { services } from "./services";
 /** Home page wording. The home page is a single screen. */
 export const home = {
-  metaTitle: "Brikkhyaa Technologies | Growing futures, building intelligence",
+  metaTitle: "Brikkhyaa Technologies | Software, AI & IT Solutions in India",
   metaDescription:
-    "Brikkhyaa Technologies connects people, machines and workspaces: AI and data, custom software, IT hardware, networks and smart offices, designed as one living system. Based in Guwahati, Assam.",
+    "Software, apps, AI, websites, digital marketing, IT hardware, networks, CCTV and office setup from one technology partner in Guwahati, serving clients across India.",
 
   hero: {
     eyebrow: "Technology engineering · Across India",
@@ -11,7 +12,6 @@ export const home = {
     intro:
       "We design and build the systems organisations grow on: software and AI, networks and hardware, and the spaces where people work. One technology partner, from design to deployment.",
     industriesLabel: "Working with",
-    industries: ["Government", "Education", "Healthcare", "Banking", "Enterprise", "Retail", "Startups", "Hospitality"],
   },
 
   /** "Grow the ecosystem": the optional game played on the home page rings. */
@@ -53,7 +53,7 @@ export const home = {
 
   stats: [
     { value: "100+", label: "clients served" },
-    { value: "14", label: "connected services" },
+    { value: String(services.length), label: "connected services" },
     { value: "1", label: "partner to call" },
   ],
 };

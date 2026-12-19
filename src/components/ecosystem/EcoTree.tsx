@@ -139,7 +139,7 @@ export function EcoTree({
 
       {backdrop && (
         <g data-backdrop>
-          <circle cx="600" cy="300" r="560" fill={`url(#glow-${uid})`} />
+          {tone === "dark" && <circle cx="600" cy="300" r="560" fill={`url(#glow-${uid})`} />}
           {/* Off-centre growth rings, as in the logo. */}
           {[150, 230, 320, 420, 530].map((r, i) => (
             <circle
@@ -158,7 +158,7 @@ export function EcoTree({
 
       {rootsVisible && (
         <g data-roots>
-          <path d={`M40 ${GROUND}A560 310 0 0 0 1160 ${GROUND}Z`} fill={`url(#soil-${uid})`} />
+          {tone === "dark" && <path d={`M40 ${GROUND}A560 310 0 0 0 1160 ${GROUND}Z`} fill={`url(#soil-${uid})`} />}
           {roots.map((r) => {
             const on = activeRoot === r.id;
             const dim = activeRoot && !on;

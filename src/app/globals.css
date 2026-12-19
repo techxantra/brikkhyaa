@@ -8,7 +8,7 @@
 @theme {
   /* Tree green + teal on white */
   --color-paper: #ffffff;
-  --color-paper-2: #f0f7f1;
+  --color-paper-2: #f5f5f5; /* neutral fill for chips, tracks, hovers */
   --color-ink: #0b1f17;
   --color-ink-2: #12291f;
   --color-forest: #1c8442; /* leaf green: safe for text on white */

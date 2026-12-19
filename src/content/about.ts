@@ -3,9 +3,9 @@
  * the four roots live in src/content/ecosystem.ts (`stages`).
  */
 export const about = {
-  metaTitle: "About",
+  metaTitle: "About our technology company",
   metaDescription:
-    "Brikkhyaa means tree. Learn how our Guwahati-based team blends AI, software, infrastructure and human-centred design, and the four roots of how we work: understand, design, engineer, evolve.",
+    "Brikkhyaa means tree in Assamese. Meet the Guwahati technology team behind software, AI, IT infrastructure and office solutions, and how we work: understand, design, engineer, evolve.",
   eyebrow: "About",
   title: "Rooted in innovation,",
   titleAccent: "grown with care.",
@@ -21,6 +21,9 @@ export const about = {
     { name: "Progress you can see", body: "Agile, transparent delivery at every step." },
     { name: "One partner", body: "One plan instead of a dozen vendors." },
   ],
+  sectorsTitle: "Who we work with",
+  sectorsIntro: "Public bodies, institutions and businesses across India, from first-time founders to government departments.",
+  sectorsLink: "See what we build for each sector",
   expertiseLabel: "Expertise",
 
   roots: {

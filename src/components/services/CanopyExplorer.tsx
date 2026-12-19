@@ -88,8 +88,8 @@ export function CanopyExplorer() {
       ) : (
         <div className="mt-5 grid flex-1 gap-6 lg:grid-cols-12 lg:items-center short:mt-3">
           {/* Briefing panel */}
-          <div className="order-2 lg:order-1 lg:col-span-4 lg:self-start lg:pt-6 short:lg:pt-0">
-            <div className="relative min-h-[17rem] rounded-[1.75rem] border border-line bg-paper-2/70 p-6 backdrop-blur-xl md:p-7 lg:max-h-[calc(100dvh-31rem)] lg:overflow-y-auto short:min-h-0 short:p-5 short:lg:max-h-[calc(100dvh-26.5rem)]" aria-live="polite">
+          <div className="order-2 lg:sticky lg:top-28 lg:order-1 lg:col-span-4 lg:self-start lg:pt-6">
+            <div className="relative min-h-[17rem] rounded-[1.75rem] border border-line bg-paper/90 p-6 backdrop-blur-xl md:p-7 short:p-5" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={service?.slug ?? shownBranch ?? "legend"}
@@ -160,7 +160,7 @@ export function CanopyExplorer() {
           {/* Canopy */}
           <div className="order-1 lg:order-2 lg:col-span-8">
             <div
-              className="relative mx-auto w-full lg:w-[min(100%,calc((100dvh-23.5rem)*1.514))]"
+              className="relative mx-auto w-full max-w-[60rem]"
               style={{ aspectRatio: `${crop.w} / ${crop.h}` }}
               onPointerDown={(e) => (pointerType.current = e.pointerType)}
             >

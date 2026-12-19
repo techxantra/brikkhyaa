@@ -25,12 +25,12 @@ export const capabilities: Capability[] = [
   {
     id: "ux",
     label: "UX Design",
-    blurb: "Websites, platforms and learning experiences people understand at first touch.",
+    blurb: "Websites, brands, marketing and learning experiences people understand at first touch.",
   },
   {
     id: "ai",
     label: "AI",
-    blurb: "Language models, data pipelines and simulations that turn information into decisions.",
+    blurb: "Chatbots, WhatsApp automation, document AI and analytics that turn information into decisions.",
   },
   {
     id: "software",
@@ -40,12 +40,12 @@ export const capabilities: Capability[] = [
   {
     id: "networks",
     label: "Networks",
-    blurb: "Fast, secure networks and modern identity that protect every entry point.",
+    blurb: "Fast, secure networks, CCTV and access control that protect every entry point.",
   },
   {
     id: "hardware",
     label: "Hardware",
-    blurb: "Devices, servers and workspaces, specified, sourced, installed and supported.",
+    blurb: "Devices, servers, offices and supplies, specified, sourced, installed and supported.",
   },
   {
     id: "enterprise",
